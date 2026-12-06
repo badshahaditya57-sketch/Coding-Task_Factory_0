@@ -11,6 +11,7 @@ from .generator import generate_task
 from .validator import validate_task
 from .mutation import mutation_report
 from .reporter import write_report
+from .planner import write_task_briefs
 
 
 def run_pipeline(stage="all", dry_run=False):
@@ -59,22 +60,24 @@ def run_pipeline(stage="all", dry_run=False):
         )
 
         if dry_run or config["llm"].get("provider") == "mock":
-            for index, idea in enumerate(chosen, 1):
+            brief_paths = write_task_briefs(chosen, run / "task_briefs", base)
+            for index, (idea, brief_path) in enumerate(zip(chosen, brief_paths), 1):
                 records.append({
                     "task_id": f"click-feature-{index:02d}",
                     "feature": idea["title"],
                     "module": idea["module"],
                     "behavior": idea["behavior"],
                     "tags": idea["tags"],
-                    "status": "ideation-only",
+                    "status": "draft-brief-created",
+                    "brief": str(brief_path.relative_to(run)),
                     "note": (
-                        "No task package was generated. Configure OpenAI or "
-                        "Anthropic to generate instructions, tests, and patches."
+                        "Offline planning brief only. No implementation patch, "
+                        "executable task package, or validation result was created."
                     ),
                 })
             log.warning(
-                "Mock/dry-run mode generated ideas only; no task packages or "
-                "validation claims were created."
+                "Mock/dry-run mode created planning briefs only; no task packages "
+                "or validation claims were created."
             )
         else:
             for index, idea in enumerate(chosen, 1):
