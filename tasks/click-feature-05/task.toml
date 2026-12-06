@@ -1,0 +1,20 @@
+schema_version = "1.0"
+[task]
+name = "innodata/click-feature-05"
+version = "0.1.0"
+description = "Deterministic completion metadata filtering (UNVERIFIED starter)"
+keywords = ["click", "python", "feature-development", "unverified"]
+[metadata]
+difficulty = "medium"
+category = "programming"
+tags = ["shell_completion", "completion-filtering"]
+repository = "https://github.com/pallets/click.git"
+base_commit = "UNRESOLVED"
+license = "BSD-3-Clause"
+[agent]
+timeout_sec = 900.0
+[verifier]
+timeout_sec = 900.0
+[environment]
+build_timeout_sec = 900.0
+network_mode = "none"

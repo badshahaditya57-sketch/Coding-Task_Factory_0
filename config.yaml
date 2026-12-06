@@ -1,0 +1,17 @@
+repo:
+  url: https://github.com/pallets/click.git
+  path: .cache/click
+  tag: "8.5.1"
+base_commit: "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+pipeline:
+  candidates: 10
+  tasks: 5
+  max_retries: 2
+  seed: 17
+  temperature: 0.0
+  similarity_threshold: 0.55
+llm:
+  provider: mock
+  openai_model: gpt-4.1
+  anthropic_model: claude-sonnet-4-5
+  max_tokens: 8000
